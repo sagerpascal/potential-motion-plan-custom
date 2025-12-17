@@ -66,7 +66,7 @@ class TrainerPBDiff(object):
         self.dataset = dataset
 
         self.dataloader = cycle(torch.utils.data.DataLoader(
-            self.dataset, batch_size=train_batch_size, num_workers=8, shuffle=True, pin_memory=True
+            self.dataset, batch_size=train_batch_size, num_workers=8 if torch.cuda.is_available() else 0, shuffle=True, pin_memory=True
         ))
         self.dataloader_vis = cycle(torch.utils.data.DataLoader(
             self.dataset, batch_size=1, num_workers=0, shuffle=True, pin_memory=True
